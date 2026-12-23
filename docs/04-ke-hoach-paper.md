@@ -19,11 +19,14 @@
 2. Split theo **patient ID** (`GroupKFold` hoặc `GroupShuffleSplit`). Lưu file split (CSV các ID) vào repo để tái lập.
 3. Test ngoài (external test) chỉ chạy **một lần**, sau khi khóa cấu hình trên validation.
 4. Mỗi cấu hình chạy ≥ 3 seed. Báo cáo mean ± std và bootstrap CI 95%.
-5. So sánh theo cặp:
-   - DeLong cho AUC;
-   - Wilcoxon signed-rank hoặc paired bootstrap cho Dice/kappa;
+5. So sánh theo cặp, trên **tập test** (không phải trên số seed):
+   - DeLong cho AUC. Nếu mỗi bệnh nhân có 2 mắt thì tính ở mức bệnh nhân, hoặc dùng paired bootstrap theo bệnh nhân;
+   - paired bootstrap theo bệnh nhân cho kappa, ECE, Dice;
+   - Wilcoxon signed-rank theo seed chỉ dùng khi có ≥ 6 cặp (với 3 seed, p nhỏ nhất là 0,25);
    - hiệu chỉnh Holm khi so nhiều cặp.
-6. Kiểm tra overlap giữa dữ liệu pretrain của foundation model và test set (ví dụ FLAIR đã thấy APTOS và IDRiD).
+   - Ghi rõ biến thể ECE (top-label hay classwise, số bin, equal-width hay equal-mass).
+   - Code mẫu đã chạy thử: [`10-thong-ke-danh-gia.md`](10-thong-ke-danh-gia.md).
+6. Kiểm tra overlap giữa dữ liệu pretrain của foundation model và test set (ví dụ FLAIR đã thấy APTOS, IDRiD, BRSET; RETFound đã thấy EyePACS). Bảng overlap ở [`08-dataset.md`](08-dataset.md).
 7. Mỗi số liệu trong paper phải truy được về một log hoặc file kết quả trong repo. **Không** chép số từ paper khác vào bảng của nhóm mà không ghi nguồn.
 8. Không commit dữ liệu y tế, kể cả đã ẩn danh. Chỉ commit script tải dữ liệu, file split và kết quả tổng hợp.
 
@@ -42,14 +45,15 @@ Mỗi người ghi **nhật ký đóng góp** (theo đề cương) vào `CONTRIB
 
 ## 4. Venue có thể nộp
 
-Tra ngày 23/12/2026. Các hạn ghi "cần kiểm tra" là ước lượng từ năm trước, phải xác nhận trên trang chính thức.
+Tra và kiểm lại trên trang chính thức ngày 23/12/2026 (chi tiết ở [`11-cap-nhat-novelty-venue.md`](11-cap-nhat-novelty-venue.md), mục C). Các hạn ghi "ước lượng" lấy theo năm trước, phải xác nhận lại.
 
 | Venue | Thời gian | Hạn nộp | Phù hợp |
 |---|---|---|---|
-| MICCAI 2027 workshops (OMIA cho mắt, FAIMI cho fairness, UNSURE cho uncertainty, DART cho domain adaptation) | MICCAI 2027 ở Auckland, khoảng 27/09–01/10/2027 ([nguồn](https://miccai.org/index.php/news/2026/02/18/announcing-miccai-2027-and-miccai-2028-locations)) | Thường khoảng tháng 6–7 (cần kiểm tra) | ⭐ Mục tiêu chính sau môn học |
-| ISBI 2027, Lausanne, 25–28/05/2027 | | Hạn paper (khoảng 26/10/2026) **đã qua**. Hạn 1-page abstract khoảng 01/02/2027 (cần kiểm tra) | Abstract giới thiệu kết quả sớm |
-| MIDL 2027 | | Chưa có call; hạn 2026 là 05/12/2025 (cần kiểm tra <https://midl.io>) | Short paper |
-| Hội nghị khu vực: RIVF, KSE, SoICT, MAPR | | Chưa tra | Phương án an toàn |
+| MICCAI 2027 workshops (OMIA cho mắt, FAIMI cho fairness, UNSURE cho uncertainty) | MICCAI 2027 ở Auckland, khoảng 26 hoặc 27/09–01/10/2027 (hai trang MICCAI ghi khác nhau, [nguồn](https://miccai.org/index.php/news/2026/02/18/announcing-miccai-2027-and-miccai-2028-locations)) | Chưa công bố. Ước lượng đầu tháng 7/2027 (năm 2026: FAIMI 06/07, UNSURE 01–08/07). DART không có trong danh sách workshop MICCAI 2026 | ⭐ Mục tiêu chính sau môn học. MICCAI main (ước lượng cuối 02/2027) quá sớm |
+| ISBI 2027, Lausanne, 25–28/05/2027 | | Paper 4 trang 02/11/2026 **đã qua**. Workshop paper 26/01/2027; 1-page abstract **01/02/2027** (đã xác nhận) | Abstract giới thiệu kết quả sớm |
+| MIDL 2027 | | Full paper 11/12/2026 **đã qua**. Hạn short paper chưa công bố (<https://midl.io>) | Short paper |
+| MIUA 2027 | | Full paper **24/03/2027**, short paper **10/05/2027** (đã xác nhận) | Short paper sau môn học; full paper chỉ khi kết quả chính xong trước buổi 13 |
+| Hội nghị khu vực: RIVF, KSE, SoICT, MAPR | | Ước lượng theo kỳ 2026, xem `11-cap-nhat-novelty-venue.md` mục C3. ACIIDS 2027 (14/11/2026) đã qua | Phương án an toàn |
 | Journal nộp quanh năm: Computers in Biology and Medicine, IEEE Access, Scientific Reports, PLOS ONE | | Nộp quanh năm | Bản mở rộng |
 
 ## 5. Mốc thời gian sau môn học (dự kiến)
