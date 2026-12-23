@@ -1,0 +1,39 @@
+# Medical data: never commit
+data/
+datasets/
+*.dcm
+*.nii
+*.nii.gz
+*.mha
+*.nrrd
+*.npz
+*.h5
+*.hdf5
+
+# Model weights & experiment artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+wandb/
+mlruns/
+outputs/
+
+# Documents
+*.pdf
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets
+.env
+*.env
+kaggle.json
+
+# OS
+.DS_Store
