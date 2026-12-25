@@ -19,6 +19,7 @@ Repo dùng để học môn này và triển khai đồ án cuối kỳ thành *
 | [`docs/09-mo-hinh-va-cong-cu.md`](docs/09-mo-hinh-va-cong-cu.md) | Trọng số FM (Hugging Face ID, license), code trích đặc trưng, LoRA, giới hạn GPU Kaggle/Colab |
 | [`docs/10-thong-ke-danh-gia.md`](docs/10-thong-ke-danh-gia.md) | Cookbook thống kê đã chạy thử: split theo bệnh nhân, bootstrap, DeLong, ECE, fairness, low-label |
 | [`docs/11-cap-nhat-novelty-venue.md`](docs/11-cap-nhat-novelty-venue.md) | Tra lại novelty (FOCUS, NeurIPS 2026), kiểm trích dẫn trong docs/03, hạn nộp venue |
+| [`notes/`](notes/README.md) | Ghi chú theo từng buổi học, mỗi note có liên kết tới `docs/` và tài liệu bổ sung đã kiểm DOI. Hiện có: [buổi 1](notes/buoi-01/README.md) |
 
 ## Hướng đề xuất
 
