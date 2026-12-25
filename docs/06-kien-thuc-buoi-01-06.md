@@ -22,8 +22,10 @@ Ghi chú ôn tập cho Giai đoạn 1 (Nền tảng) trong [`02-lo-trinh-hoc-tap
 | Ảnh 3D | CT, MRI, PET | Có khoảng cách voxel (spacing) và hướng (orientation); voxel thường không đẳng hướng |
 | Ảnh rất lớn | Tiêu bản giải phẫu bệnh số hóa (whole-slide image, WSI) | Hàng tỷ pixel, phải cắt thành tile |
 | Chuỗi thời gian | ECG, EEG | Tín hiệu 1D, nhiều kênh |
-| Dữ liệu bảng (tabular) | Xét nghiệm, tuổi, giới, bệnh sử trong bệnh án điện tử (EHR) | Thiếu dữ liệu, mã hóa không đồng nhất |
+| Dữ liệu bảng (tabular) | Xét nghiệm, tuổi, giới, bệnh sử trong bệnh án điện tử (EHR) | Thiếu dữ liệu, mã hóa không đồng nhất. Định dạng và chuẩn (FHIR, OMOP, MEDS): [`../notes/buoi-01/15-dinh-dang-du-lieu-lam-sang.md`](../notes/buoi-01/15-dinh-dang-du-lieu-lam-sang.md) |
 | Văn bản | Báo cáo chẩn đoán hình ảnh, ghi chú lâm sàng | Dùng cho học ảnh–văn bản (buổi 11) |
+
+Phân loại theo mức độ cấu trúc: bảng và mã (có cấu trúc); HL7, FHIR, header DICOM, báo cáo theo mẫu (bán cấu trúc); ghi chú tự do, điểm ảnh, dạng sóng (phi cấu trúc). Ví dụ cụ thể: [`../notes/buoi-01/15-dinh-dang-du-lieu-lam-sang.md`](../notes/buoi-01/15-dinh-dang-du-lieu-lam-sang.md), mục 15.1.3. Sáu kiểu dữ liệu (bảng, ảnh, tín hiệu sinh học, văn bản, omics, âm thanh và video), mỗi kiểu kèm ví dụ, dataset và bẫy: cùng file, mục 15.1.1.
 
 **Phương thức chụp ảnh (modality).**
 
@@ -52,6 +54,8 @@ Ghi chú ôn tập cho Giai đoạn 1 (Nền tảng) trong [`02-lo-trinh-hoc-tap
 - **Quyền riêng tư:** phải ẩn danh (de-identification) header DICOM; dữ liệu khó chia sẻ, dẫn đến hướng federated learning (buổi 12).
 - **Đánh giá chưa đủ:** chỉ test nội bộ, không có test ngoài, không có thử nghiệm lâm sàng tiến cứu (prospective).
 - **Quy định và trách nhiệm:** phần mềm là thiết bị y tế (SaMD); cần giải thích được và theo dõi sau triển khai.
+
+Phân tích đầy đủ theo 12 nhóm thách thức, kèm nghiên cứu ví dụ và biện pháp cho đồ án: [`../notes/buoi-01/04-thach-thuc-trien-khai.md`](../notes/buoi-01/04-thach-thuc-trien-khai.md).
 
 ### 1.2. Bẫy thường gặp
 
@@ -175,6 +179,8 @@ Giá trị cửa sổ thường dùng. **Không có chuẩn duy nhất**: các n
 | Chất lượng | Blur, giảm độ phân giải, mô phỏng nhiễu máy | Giúp chống domain shift |
 
 Augmentation **chỉ áp dụng cho tập train**, không áp dụng cho validation và test.
+
+Thẻ ca bệnh X-quang ngực (MONOCHROME1/2, tư thế PA/AP), fundus và CT volume (study, series, chọn series, bộ nhớ): [`../notes/buoi-01/16-bon-loai-ca-anh-cxr-fundus-ct-brats.md`](../notes/buoi-01/16-bon-loai-ca-anh-cxr-fundus-ct-brats.md).
 
 ### 2.2. Bẫy thường gặp
 
@@ -366,6 +372,8 @@ Radiomics thường có số đặc trưng lớn hơn số bệnh nhân (p ≫ n
 | Balanced accuracy | (Sens + Spec) / 2 | |
 | AUROC | Diện tích dưới đường ROC (TPR theo FPR) | Bằng xác suất một ca dương ngẫu nhiên có điểm cao hơn một ca âm ngẫu nhiên. Không phụ thuộc ngưỡng và prevalence |
 | AUPRC (average precision) | Diện tích dưới đường precision–recall | Đường cơ sở bằng prevalence; nhạy hơn AUROC khi lớp dương hiếm |
+
+Ví dụ số, bảng PPV/NPV theo nhiều mức prevalence, likelihood ratio, Wilson CI: [`../notes/buoi-01/18-sensitivity-specificity-dice-iou.md`](../notes/buoi-01/18-sensitivity-specificity-dice-iou.md).
 
 PPV theo prevalence (π): PPV = Sens·π / (Sens·π + (1 − Spec)·(1 − π)). Ví dụ: Sens = Spec = 90%, π = 1% thì PPV = 0,009 / (0,009 + 0,099) ≈ **8,3%**.
 
@@ -633,7 +641,7 @@ Các cấu hình của nnU-Net v2: `2d`, `3d_fullres`, `3d_lowres` và `3d_casca
 | Hausdorff 95% (HD95) | Percentile 95 của khoảng cách giữa hai biên | Đo sai số biên (mm); nhạy với vùng dự đoán lạc |
 | NSD (normalized surface distance) | Tỷ lệ biên nằm trong dung sai τ mm | Hữu ích khi cần biên chính xác; xem Metrics Reloaded để chọn metric |
 
-Dice nhạy với vật thể nhỏ: lệch vài voxel làm Dice của tổn thương nhỏ giảm mạnh. Khi ground truth rỗng, Dice không xác định, phải quy ước cách xử lý.
+Dice nhạy với vật thể nhỏ: lệch vài voxel làm Dice của tổn thương nhỏ giảm mạnh. Ví dụ số, trung bình theo ca so với gộp toàn bộ, quy ước khi vùng rỗng: [`../notes/buoi-01/18-sensitivity-specificity-dice-iou.md`](../notes/buoi-01/18-sensitivity-specificity-dice-iou.md), mục 18.5. Khi ground truth rỗng, Dice không xác định, phải quy ước cách xử lý.
 
 **Loss.**
 
@@ -655,6 +663,8 @@ Dice nhạy với vật thể nhỏ: lệch vài voxel làm Dice của tổn th�
 | Vùng đánh giá | ET = {4}; lõi u TC = {1, 4}; toàn bộ u WT = {1, 2, 4} |
 | Metric | Dice và Hausdorff 95% cho từng vùng ET, TC, WT |
 | Task phụ | Phân loại methyl hóa promoter MGMT (radiogenomics) |
+
+Một ca BraTS cụ thể (tên file, ý nghĩa từng chuỗi MRI, checklist kiểm tra trước khi train, code mở ca): [`../notes/buoi-01/16-bon-loai-ca-anh-cxr-fundus-ct-brats.md`](../notes/buoi-01/16-bon-loai-ca-anh-cxr-fundus-ct-brats.md), mục 16.4.
 
 **Thay đổi từ BraTS 2023.** ET được đánh nhãn **3** thay vì 4, nên các vùng là ET = {3}, TC = {1, 3}, WT = {1, 2, 3}. Tên nhãn 2 cũng khác nhau giữa các cohort 2023: ED với glioma người lớn, SNFH (surrounding non-enhancing FLAIR hyperintensity) với di căn và u màng não. Trước khi train, **luôn kiểm tra `np.unique(seg)`**.
 

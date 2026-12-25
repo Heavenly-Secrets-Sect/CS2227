@@ -48,6 +48,8 @@ Cột **T4 16 GB** là **ước lượng** batch size ở 224 px, mixed precisio
 | ViT-L/16 | `timm/vit_large_patch16_224.augreg_in21k_ft_in1k` | Apache 2.0 | 224; mean/std (0.5, 0.5, 0.5) | ~303M | FT: 8–16 (có GC: ~32) |
 | ConvNeXt-B / T | `timm/convnext_base.fb_in22k_ft_in1k`, `timm/convnext_tiny.fb_in22k_ft_in1k` | Apache 2.0 | 224 (test 288); ImageNet | B: 87,6M; T: ~28M | B: FT 32–64 |
 
+**ConvNeXt V2:** trọng số timm `timm/convnextv2_tiny.fcmae_ft_in22k_in1k` mang license **CC-BY-NC-4.0** (phi thương mại), khác với ConvNeXt V1 (Apache 2.0). Ý tưởng cốt lõi và cách tinh chỉnh ConvNeXt, BERT y khoa, CLIP y khoa và mô hình khuếch tán: [`../notes/buoi-01/12-mo-hinh-nen-tang-bert-clip-dalle-convnext.md`](../notes/buoi-01/12-mo-hinh-nen-tang-bert-clip-dalle-convnext.md).
+
 **Quy tắc chung.** Với model timm, luôn lấy mean/std bằng `timm.data.resolve_data_config({}, model=m)`, đừng hard-code. Bản ViT augreg dùng mean/std (0.5, 0.5, 0.5), không phải ImageNet mean/std. Các giá trị input, test size và mean/std trong bảng trên được đọc từ `timm.models.get_pretrained_cfg` (timm 1.0.32).
 
 ### 1.4. Lưu ý license và rò rỉ cho paper
@@ -274,6 +276,8 @@ qwk = cohen_kappa_score(yte, p.argmax(1), weights="quadratic")
 - Runtime bị ngắt khi idle. Lưu checkpoint và feature lên Drive thường xuyên.
 
 ### 4.3. Mẹo tiết kiệm GPU
+
+Khung tổng quát về bộ nhớ khi train và khi inference, `model.eval()`, hậu xử lý và checklist trước khi chạy test: [`../notes/buoi-01/17-training-va-inference.md`](../notes/buoi-01/17-training-va-inference.md).
 
 - **Cache feature:** chế độ linear probe chỉ cần forward **một lần** cho mỗi (mô hình × dataset). Lưu `.npy` kèm ID ảnh và patient ID. Sau đó mọi thí nghiệm low-label, seed và `C` chạy trên CPU bằng sklearn.
 - **Mixed precision:** dùng `torch.autocast("cuda", dtype=torch.float16)` cùng `torch.amp.GradScaler("cuda")`. T4 (kiến trúc Turing) có tensor core cho FP16/INT8/INT4 nhưng không có BF16 (theo trang NVIDIA Tensor Cores và datasheet T4), nên dùng fp16. Chưa chạy `torch.cuda.is_bf16_supported()` trên T4 để xem kết quả **(chưa kiểm trên T4)**.

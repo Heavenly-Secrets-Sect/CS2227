@@ -92,6 +92,8 @@ print(df.shape, df.patient_id.nunique(), "grade counts:", df.grade.value_counts(
 
 ## 1. Split theo bệnh nhân (patient-level split)
 
+Vai trò của từng tập (train để fit, validation để select, test để final check), cách chọn giữa holdout, CV và nested CV: [`../notes/buoi-01/17-training-va-inference.md`](../notes/buoi-01/17-training-va-inference.md), mục 17.3.
+
 **Vì sao.** Hai mắt của cùng một bệnh nhân rất giống nhau. Nếu một mắt ở train, mắt kia ở test, thì kết quả bị thổi phồng (data leakage). Đơn vị chia luôn là **patient ID**, không phải ảnh.
 
 | Công cụ sklearn | Khi nào dùng | Ghi chú |

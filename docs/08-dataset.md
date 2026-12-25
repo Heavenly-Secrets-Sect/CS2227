@@ -141,7 +141,7 @@
   - tuổi (thiếu 33,5%), giới (61,8% nữ);
   - thời gian mắc đái tháo đường, insulin, bệnh kèm, quốc tịch, máy chụp;
   - **không có chủng tộc**.
-- **Truy cập:** credentialed, cần khóa CITI "Data or Specimens Only Research" và ký DUA. **Đăng ký ngay tuần 1.**
+- **Truy cập:** credentialed, cần khóa CITI "Data or Specimens Only Research" và ký DUA. **Đăng ký ngay sau buổi 1.**
 - **Split:** không có. Paper tự chia phân tầng 70/30.
 
 #### mBRSET
@@ -334,7 +334,11 @@ Y = có trong pretrain; N = không có trong nguồn đã đọc; ? = chưa xác
 | CheXpert | <https://stanfordmlgroup.github.io/competitions/chexpert/>; <https://aimi.stanford.edu/datasets/chexpert-chest-x-rays> | Irvin et al., AAAI 2019, arXiv:1901.07031 | 224.316 ảnh, 65.240 BN | 14 observation, có nhãn uncertain | **Chủng tộc** qua "CheXpert Demo Data" (DOI 10.71718/6dj3-2097). Tuổi và giới (chưa xác nhận) | Đăng nhập Stanford AIMI. License (chưa xác nhận) | Val 200 / test 500 study |
 | MIMIC-CXR(-JPG) | <https://physionet.org/content/mimic-cxr/>; <https://physionet.org/content/mimic-cxr-jpg/> | Johnson et al., *Sci Data* 2019, doi:10.1038/s41597-019-0322-0 | 377.110 ảnh, 65.379 BN | Báo cáo text. Bản JPG có 14 nhãn CheXpert/NegBio | Tuổi, giới, chủng tộc qua liên kết MIMIC-IV (chưa xác nhận) | **Credentialed** (CITI + DUA), PhysioNet Credentialed Health Data License 1.5.0 | `mimic-cxr-2.0.0-split.csv.gz` |
 | Fitzpatrick17k | <https://github.com/mattgroh/fitzpatrick17k> | Groh et al., arXiv:2104.09957 | 16.577 ảnh, 114 bệnh | Bệnh và **Fitzpatrick I–VI** | Loại da | CSV chứa URL (một số link chết) hoặc form xin. CC BY-NC-SA 3.0 | Không có |
+| VinDr-CXR | <https://physionet.org/content/vindr-cxr/> (mở ngày 25/12/2026) | Nguyen H.Q. et al., *Sci Data* 9:429 (2022), doi:10.1038/s41597-022-01498-w | 18.000 ảnh CXR từ 2 bệnh viện Việt Nam (H108, HMUH) | 22 nhãn cục bộ (hộp bao), 6 nhãn toàn cục; train do 3 bác sĩ gán độc lập, test là đồng thuận của 5 bác sĩ | Patient ID (chưa xác nhận). Quần thể Việt Nam | **Credentialed** (CITI + DUA), PhysioNet Credentialed Health Data License 1.5.0 | 15.000 train / 3.000 test |
+| VinDr-Mammo | <https://physionet.org/content/vindr-mammo/> (mở ngày 25/12/2026) | Nguyen H.T. et al., *Sci Data* 10:277 (2023), doi:10.1038/s41597-023-02100-7 | 5.000 lần chụp, 20.000 ảnh FFDM, H108 và HMUH | BI-RADS mức vú, mật độ A–D, hộp bao tổn thương BI-RADS 3–5; đọc đôi và có phân xử | **Mật độ vú** dùng làm trục nhóm con; tuổi (chưa xác nhận) | **Restricted**: chỉ cần ký DUA, không yêu cầu CITI. PhysioNet Restricted Health Data License 1.5.0 | 4.000 / 1.000 lần chụp, phân tầng lặp |
 | DDI | <https://ddi-dataset.github.io/> | Daneshjou et al., *Science Advances* 2022, doi:10.1126/sciadv.abq6147 | 656 ảnh, 570 BN | Lành/ác tính, có sinh thiết | **Fitzpatrick I–VI** | Đăng ký Stanford AIMI. Phi thương mại, cấm phân phối lại và tạo bản phái sinh | Không có |
+
+**VinDr (dữ liệu Việt Nam):** chi tiết, hạn chế và sản phẩm VinDr-Mammo được FDA cấp phép (510(k) K233108) ở [`../notes/buoi-01/09-vindr-du-lieu-viet-nam.md`](../notes/buoi-01/09-vindr-du-lieu-viet-nam.md). Nếu dùng foundation model X-quang ngực, cần kiểm tra VinDr-CXR có nằm trong dữ liệu pretrain không.
 
 **Đính chính so với `03-huong-de-tai.md`:**
 

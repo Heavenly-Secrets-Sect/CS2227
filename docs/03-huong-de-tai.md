@@ -69,7 +69,7 @@
 
 | Dataset | Truy cập | Link |
 |---|---|---|
-| BRSET: 16.266 ảnh, 8.524 bệnh nhân, có metadata | PhysioNet, **credentialed** (cần học CITI). **Đăng ký ngay tuần 1** | <https://physionet.org/content/brazilian-ophthalmological/> |
+| BRSET: 16.266 ảnh, 8.524 bệnh nhân, có metadata | PhysioNet, **credentialed** (cần học CITI). **Đăng ký ngay sau buổi 1** | <https://physionet.org/content/brazilian-ophthalmological/> |
 | EyePACS, APTOS 2019 | Kaggle, cần đăng ký | (chưa kiểm link) |
 | Messidor-2 | Form của ADCIS | (chưa kiểm link) |
 | IDRiD | IEEE DataPort, mở | (chưa kiểm link) |

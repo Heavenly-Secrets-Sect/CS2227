@@ -12,7 +12,7 @@ Repo dùng để học môn này và triển khai đồ án cuối kỳ thành *
 | [`docs/02-lo-trinh-hoc-tap.md`](docs/02-lo-trinh-hoc-tap.md) | Lộ trình học theo 4 giai đoạn, gắn từng buổi với một mốc của paper |
 | [`docs/03-huong-de-tai.md`](docs/03-huong-de-tai.md) | 5 hướng đề tài (D1–D5), kèm paper 2023–2026, dataset và khoảng trống |
 | [`docs/04-ke-hoach-paper.md`](docs/04-ke-hoach-paper.md) | Dàn ý paper, quy tắc thực nghiệm, phân công, venue, mốc thời gian |
-| [`docs/05-tai-lieu-tham-khao.md`](docs/05-tai-lieu-tham-khao.md) | Tài liệu nền tảng theo chủ đề, đã kiểm DOI hoặc arXiv |
+| [`docs/05-tai-lieu-tham-khao.md`](docs/05-tai-lieu-tham-khao.md) | Tài liệu nền tảng theo chủ đề, đã kiểm DOI hoặc arXiv; mục J bổ sung cho buổi 1 |
 | [`docs/06-kien-thuc-buoi-01-06.md`](docs/06-kien-thuc-buoi-01-06.md) | Kiến thức buổi 1–6: DICOM/HU, radiomics, đánh giá, CNN, U-Net, ViT; code mẫu, câu hỏi tự ôn |
 | [`docs/07-kien-thuc-buoi-10-12.md`](docs/07-kien-thuc-buoi-10-12.md) | Kiến thức buổi 10–12: mô hình lai, domain shift, SSL và foundation model, calibration, fairness, CLAIM 2024 |
 | [`docs/08-dataset.md`](docs/08-dataset.md) | Danh mục dataset đã kiểm link, license, patient ID; **overlap với dữ liệu pretrain của FM** |
@@ -29,7 +29,7 @@ Lý do: hướng này bám sát buổi 4, 11 và 12 của môn, chạy được 
 
 **Cập nhật 23/12/2026:** paper FOCUS (NeurIPS 2026) đã benchmark chung RETFound, VisionFM, FLAIR, DINOv2/v3 trong cùng dataset. D1 cần **định vị lại** thành phần mở rộng theo trục *train nguồn → test đích × ngân sách nhãn × recalibration*, kèm subgroup camera/tuổi/giới. Xem [`docs/11-cap-nhat-novelty-venue.md`](docs/11-cap-nhat-novelty-venue.md), mục A2.
 
-## Việc cần làm ngay (tuần 1)
+## Việc cần làm ngay (sau buổi 1)
 
 - [ ] Lập nhóm 5–6 người; tạo `CONTRIBUTIONS.md` để ghi nhật ký đóng góp.
 - [ ] Đăng ký credential PhysioNet (khóa CITI) để tải BRSET. Thủ tục mất vài ngày đến vài tuần.

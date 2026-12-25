@@ -22,6 +22,7 @@
 - FDA duy trì danh sách *AI-Enabled Medical Devices*. Tra ngày 25/12/2026, trang FDA ghi **hơn 1.600 thiết bị**; khoảng **3/4 thuộc chẩn đoán hình ảnh (radiology)**. Con số thay đổi liên tục, nên khi trích vào paper cần ghi ngày tra.
 - Wu et al. (2021, *Nature Medicine*) phân tích 130 thiết bị AI được FDA duyệt: gần như tất cả chỉ có đánh giá **hồi cứu** (retrospective), và nhiều thiết bị không báo cáo đánh giá ở nhiều cơ sở. Muehlematter et al. (2021) so sánh cấp phép ở Mỹ và châu Âu giai đoạn 2015–2020.
 - Bài học: "được cấp phép" khác với "đã chứng minh cải thiện kết cục cho bệnh nhân".
+- Chi tiết về FDA (con đường cấp phép, các văn bản về AI, phản biện bằng chứng): [`08-fda-va-ai-y-te.md`](08-fda-va-ai-y-te.md).
 
 **Khung pháp lý.**
 

@@ -41,10 +41,15 @@ Chi tiết DICOM, NIfTI, HU thuộc buổi 2: [`docs/06-kien-thuc-buoi-01-06.md`
 - **PhysioNet**: MIMIC-CXR, BRSET; cần credential và khóa CITI.
 - **Stanford AIMI shared datasets**: CheXpert và các bộ khác.
 - **Grand Challenge**: danh sách challenge kèm dữ liệu và leaderboard.
+- **VinDr** (VinBigData): X-quang ngực, tuyến vú, cột sống, ngực trẻ em từ bệnh viện Việt Nam; nhãn do bác sĩ gán. Chi tiết ở [`09-vindr-du-lieu-viet-nam.md`](09-vindr-du-lieu-viet-nam.md).
 - **MedMNIST v2**: phiên bản thu nhỏ của nhiều bộ dữ liệu, phù hợp để thử nhanh trên CPU.
 
 ## 2.2. Liên kết trong repo
 
+- Một ca cụ thể trông thế nào (X-quang ngực, fundus, CT volume, BraTS), kèm code mở ca: [`16-bon-loai-ca-anh-cxr-fundus-ct-brats.md`](16-bon-loai-ca-anh-cxr-fundus-ct-brats.md).
+- Phân loại dữ liệu theo mức độ cấu trúc (có cấu trúc, bán cấu trúc, phi cấu trúc), kèm ví dụ: [`15-dinh-dang-du-lieu-lam-sang.md`](15-dinh-dang-du-lieu-lam-sang.md), mục 15.1.3. Sáu kiểu dữ liệu (bảng, ảnh, tín hiệu sinh học, văn bản lâm sàng, omics, âm thanh và video): cùng file, mục 15.1.1.
+- Định dạng dữ liệu lâm sàng không phải ảnh (EHR, FHIR, OMOP, ECG/EEG, dữ liệu gen): [`15-dinh-dang-du-lieu-lam-sang.md`](15-dinh-dang-du-lieu-lam-sang.md).
+- Thuật ngữ lâm sàng (modality, tư thế chụp, tổn thương, thang phân độ): [`14-thuat-ngu-y-khoa.md`](14-thuat-ngu-y-khoa.md).
 - Bảng loại dữ liệu và modality: [`docs/06-kien-thuc-buoi-01-06.md`](../../docs/06-kien-thuc-buoi-01-06.md), mục 1.1.
 - DICOM, NIfTI, HU, windowing, chuẩn hóa: cùng file, mục 2.
 - Dataset, license, patient ID, overlap với dữ liệu pretrain của foundation model: [`docs/08-dataset.md`](../../docs/08-dataset.md).

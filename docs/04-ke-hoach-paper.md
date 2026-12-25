@@ -11,7 +11,7 @@
 | 4. Experiments & Results | Bảng chính (internal và external); low-label hoặc ablation; calibration; subgroup | Buổi 10–13 | G2.3 |
 | 5. Discussion | Diễn giải; phân tích lỗi; saliency kèm sanity check | Buổi 13–14 | G3.2 |
 | 6. Limitations | Ngân sách GPU, khác biệt dữ liệu, nhãn nhiễu, nguy cơ rò rỉ do pretrain | Buổi 14 | G3.2 |
-| Appendix | Checklist CLAIM 2024; siêu tham số; khai báo dùng AI tạo sinh | Buổi 15 | |
+| Appendix | Checklist CLAIM 2024 (ánh xạ mục và mẫu điền: [`../notes/buoi-01/20-claim-2024.md`](../notes/buoi-01/20-claim-2024.md)); siêu tham số; khai báo dùng AI tạo sinh | Buổi 15 | |
 
 ## 2. Quy tắc thực nghiệm (khóa từ buổi 3)
 

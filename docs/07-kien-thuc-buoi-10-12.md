@@ -82,6 +82,8 @@ Ký hiệu: $P_S$ là phân phối nguồn (train), $P_T$ là phân phối đíc
 
 **Shortcut learning.** Mô hình có thể học dấu hiệu của **nơi chụp** thay vì bệnh. Zech et al. 2018 (xem `05`) cho thấy mô hình X-quang phổi khái quát kém sang bệnh viện khác. Nếu tỷ lệ bệnh khác nhau giữa các site, nhận diện được site đã đủ để "đoán" bệnh.
 
+Shortcut learning (phát hiện bằng nhóm con, probe metadata, che vùng ảnh; giảm bằng Group DRO, huấn luyện đối kháng): [`../notes/buoi-01/19-shortcut-learning.md`](../notes/buoi-01/19-shortcut-learning.md).
+
 ### 10.5. Domain adaptation và domain generalization
 
 | Khái niệm | Dữ liệu đích lúc train | Ví dụ phương pháp |
@@ -575,6 +577,8 @@ Tejani A.S. et al., "Checklist for Artificial Intelligence in Medical Imaging (C
 | Results: Model Performance | 37–39 | Hiệu năng so với reference standard, **kể cả nhóm con**; độ chính xác chẩn đoán kèm CI; phân tích lỗi (confusion matrix, ví dụ lỗi) |
 | Discussion | 40–41 | Hạn chế (bias, bất định, khả năng khái quát); ý nghĩa thực tiễn và rào cản |
 | Other Information | 42–44 | Protocol đầy đủ; nơi truy cập code, mô hình, dữ liệu; nguồn tài trợ |
+
+Ánh xạ từng mục trong 44 mục vào đồ án D1, các mục phải thiết kế từ đầu, so sánh với STARD-AI/TRIPOD+AI/CLEAR, mẫu điền checklist: [`../notes/buoi-01/20-claim-2024.md`](../notes/buoi-01/20-claim-2024.md).
 
 ### 12.8. Bẫy thường gặp (buổi 12)
 

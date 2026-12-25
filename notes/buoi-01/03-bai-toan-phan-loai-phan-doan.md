@@ -26,6 +26,7 @@ Bảng định nghĩa bốn bài toán có ở [`docs/06-kien-thuc-buoi-01-06.md
 
 ## 3.2. Liên kết trong repo
 
+- Sensitivity, specificity, PPV/NPV theo tỷ lệ bệnh, Dice/IoU kèm ví dụ số và các bẫy: [`18-sensitivity-specificity-dice-iou.md`](18-sensitivity-specificity-dice-iou.md).
 - Bẫy accuracy khi mất cân bằng: [`docs/06-kien-thuc-buoi-01-06.md`](../../docs/06-kien-thuc-buoi-01-06.md), mục 1.2 và buổi 3.
 - U-Net, Dice loss: cùng file, buổi 5.
 - Bootstrap CI, DeLong, ECE (code đã chạy): [`docs/10-thong-ke-danh-gia.md`](../../docs/10-thong-ke-danh-gia.md).
